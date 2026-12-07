@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://zyvorai.github.io/zynera-public/"><img src="site/social/og.png" alt="Zynera: the Kubernetes brain for AI infrastructure" width="100%"></a>
+
 # Zynera
 
 ### The Kubernetes brain for AI infrastructure.
@@ -12,9 +14,9 @@
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#for-people-who-know-kubernetes)
 [![License](https://img.shields.io/badge/license-Zynera%20EULA-orange)](#licence)
 
-[![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/install.md)
-[![First steps](https://img.shields.io/badge/First_steps-1d1d1f?style=for-the-badge)](docs/first-steps.md)
-[![Website](https://img.shields.io/badge/Website-63e6be?style=for-the-badge)](https://zyvorai.github.io/zynera-public/)
+[![Install in 3 steps](https://img.shields.io/badge/Install_in_3_steps-0071e3?style=for-the-badge)](#install)
+[![Read the docs](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/install.md)
+[![Website](https://img.shields.io/badge/Website-5e5ce6?style=for-the-badge)](https://zyvorai.github.io/zynera-public/)
 
 </div>
 
