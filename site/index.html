@@ -7,102 +7,128 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Zynera · The Kubernetes brain for AI infrastructure</title>
-<meta name="description" content="Zynera is a control plane for GPU and AI infrastructure on Kubernetes: one console, an API, and an AI operations assistant. Install it with one command. Preview.">
+<meta name="description" content="Zynera is a control plane for GPU and AI infrastructure on Kubernetes: one console, an API and an AI operations assistant. Try it on one server with one command. Preview.">
 <link rel="canonical" href="https://zyvorai.github.io/zynera-public/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zynera">
 <meta property="og:title" content="Zynera · The Kubernetes brain for AI infrastructure">
-<meta property="og:description" content="One console for GPU and AI infrastructure on Kubernetes, with a built-in AI operations assistant. Install with one command. Preview.">
+<meta property="og:description" content="One console for your GPUs, models and clusters, with an AI operations assistant built in. Try it on one server with one command. Preview.">
 <meta property="og:url" content="https://zyvorai.github.io/zynera-public/">
-<meta name="twitter:card" content="summary">
-<style>:root{--accent-btn:#0071e3;--accent-ink:#0071e3;--accent-grad-a:#0071e3;--accent-grad-b:#32ade6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-ink:#2997ff}}</style>
+<meta property="og:image" content="https://zyvorai.github.io/zynera-public/social/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zynera: the Kubernetes brain for AI infrastructure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zynera · The Kubernetes brain for AI infrastructure">
+<meta name="twitter:description" content="One console for your GPUs, models and clusters, with an AI operations assistant built in. Preview.">
+<meta name="twitter:image" content="https://zyvorai.github.io/zynera-public/social/og.png">
+<meta name="twitter:image:alt" content="Zynera: the Kubernetes brain for AI infrastructure">
+<script>(function(){var d=document.documentElement,p="system";try{var v=localStorage.getItem("zynera-theme");if(v==="light"||v==="dark")p=v}catch(e){}d.setAttribute("data-pref",p);if(p!=="system")d.setAttribute("data-theme",p);d.className+=" js"})()</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="./" aria-label="Zynera home"><img src="favicon.svg" width="26" height="26" alt=""><span>Zynera</span></a>
-  <nav aria-label="Primary"><ul><li><a href="#what">What you get</a></li><li><a href="#start">Install</a></li><li><a href="#specs">Requirements</a></li><li><a href="#status">Status</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
-  <a class="btn small primary" href="#start">Install</a>
+  <a class="brand" href="./" aria-label="Zynera home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mg)"/><path d="M18 20h28L18 44h28" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="20" r="4.2" fill="#fff"/><circle cx="46" cy="44" r="4.2" fill="#fff"/></svg><span>Zynera</span></a>
+  <nav aria-label="Primary"><ul><li><a href="#what">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#how">How it works</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#status">Status</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+  <button class="theme" id="theme" type="button" aria-label="Theme: system. Activate to change."><svg class="i i-sys" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+  <a class="btn primary small" href="#install">Install</a>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="top">
-  <p class="eyebrow">Zyvor · GPU and AI infrastructure</p>
-  <h1 id="top">Zynera</h1>
-  <p class="tagline">The Kubernetes brain for AI infrastructure.</p>
-  <p class="promise">One console for your GPUs, models and clusters, with an AI operations assistant built in. Try it on a single server with one command. No Kubernetes knowledge needed.</p>
-  <p class="cta"><a class="btn primary" href="#start">Install</a><a class="textlink" href="#what">See what you get</a></p>
-  <p class="fine">Preview · no GPU required to try it · Ubuntu or Debian server, 8 GB memory or more</p>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="pill"><span class="dot" aria-hidden="true"></span><b>Preview</b> · installer and docs are public</p>
+  <h1 id="top">The Kubernetes brain for <span class="grad">AI infrastructure.</span></h1>
+  <p class="promise">One console for your GPUs, models and clusters, with an AI operations assistant built in. Try it on a single server with one command.</p>
+  <div class="cta"><a class="btn primary" href="#install">Install in 3 steps</a><a class="btn ghost" href="https://github.com/zyvorai/zynera-public/blob/main/docs/install.md">Read the docs</a></div>
+  <p class="fine">No GPU needed to try it · Ubuntu or Debian · 8 GB of memory or more</p>
 </section>
 
-<section class="band" aria-label="Overview">
-  <h2>Install it like an app. Run it like a platform.</h2>
-  <p>The installer checks your server, sets up a small Kubernetes cluster if you have none, installs Zynera, and tells you where to click.</p>
-</section>
-
-<section class="steps" id="start" aria-labelledby="steps-h">
-  <h2 id="steps-h">Install in three steps.</h2>
-  <ol>
-    <li><h3>Check your server</h3><p>Run the check first. It changes nothing, and tells you in plain English what to fix.</p></li>
-    <li><h3>Run the installer</h3><p>One command installs the cluster tools and Zynera. The first run takes 10 to 20 minutes while images download.</p></li>
-    <li><h3>Open and sign in</h3><p>The installer prints a web address and saves your access key to a file only the server administrator can read.</p></li>
-  </ol>
-  <div class="sha"><p>1. Check (changes nothing)</p><pre><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --check</code></pre></div>
-  <div class="sha"><p>2. Install</p><pre><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh</code></pre></div>
-  <div class="sha"><p>3. Show your access key, then open the printed address</p><pre><code>sudo cat /etc/zynera/credentials</code></pre></div>
-  <div class="limit" role="note"><h3>Availability today</h3><p>The installer and the documentation are public. The Zynera container images and the Helm chart are published separately and must be made public before the installer can finish; the installer says so clearly if it cannot download them. See <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/PUBLISHING.md">Publishing</a>.</p></div>
-  <p class="cta" style="margin-top:28px"><a class="btn primary" href="https://github.com/zyvorai/zynera-public/blob/main/docs/install.md">Full install guide</a><a class="textlink" href="https://github.com/zyvorai/zynera-public/blob/main/docs/first-steps.md">First steps</a><a class="textlink" href="https://github.com/zyvorai/zynera-public/blob/main/docs/troubleshooting.md">Troubleshooting</a></p>
-</section>
-
-<section class="more" id="what" aria-labelledby="more-h">
-  <h2 id="more-h">What you get.</h2>
-  <div class="cards">
-    <div class="card"><h3>One web console</h3><p>GPU and Kubernetes views, models, costs and security in one place, backed by an API.</p></div>
-    <div class="card"><h3>Zyra, the assistant</h3><p>An AI operations assistant that answers from your cluster. Changes it proposes go through an approval step.</p></div>
-    <div class="card"><h3>Local AI, no key needed</h3><p>A bundled model server runs a small chat model on the CPU, so there is something to try with no GPU and no outside account.</p></div>
-    <div class="card"><h3>Guardrails</h3><p>Inline screening for personal data and prompt injection on the OpenAI-compatible API.</p></div>
-    <div class="card"><h3>GPU features</h3><p>Inventory, scheduling pools and monitoring for NVIDIA GPUs. These need GPU nodes with working drivers, which the installer does not set up.</p></div>
-    <div class="card"><h3>Built-in simulators</h3><p>Demo back ends (orders, banking, health, and others) so you can see the platform react without real systems.</p></div>
+<section id="what" aria-labelledby="what-h">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">What Zynera is</p>
+      <h2 id="what-h">A control plane for AI infrastructure.</h2>
+      <p class="lede">Zynera is a set of services, installed together by one Helm chart, that gives you a web console, an API and an assistant for the GPUs, models and Kubernetes clusters you run. You do not need to know Kubernetes to try it.</p>
+      <p class="lede">A try-out install runs about 20 services. It is a preview, so here is what is real today.</p>
+    </div>
+    <ul class="stack rv">
+      <li><span class="tag live">Public</span><div><b>Installer, docs and site</b><span>Read the script before you run it. No source code is published here.</span></div></li>
+      <li><span class="tag wait">Not yet</span><div><b>Images and Helm chart</b><span>Must be published as public packages before the installer can finish.</span></div></li>
+      <li><span class="tag part">Try-out</span><div><b>Single node</b><span>Not a production or high-availability setup.</span></div></li>
+    </ul>
   </div>
 </section>
 
-<section class="specs" id="specs" aria-labelledby="specs-h">
-  <h2 id="specs-h">Requirements.</h2>
-  <dl class="specs-grid">
-    <div class="spec"><dt>Server</dt><dd>Ubuntu or Debian<small>64-bit Intel or AMD. Any existing Kubernetes cluster also works.</small></dd></div>
-    <div class="spec"><dt>Memory</dt><dd>8 GB minimum<small>16 GB recommended.</small></dd></div>
-    <div class="spec"><dt>CPU</dt><dd>2 cores minimum<small>4 or more recommended.</small></dd></div>
-    <div class="spec"><dt>Disk</dt><dd>30 GB free<small>60 GB or more is comfortable.</small></dd></div>
-    <div class="spec"><dt>Network</dt><dd>Outbound HTTPS<small>To ghcr.io, get.k3s.io and get.helm.sh.</small></dd></div>
-    <div class="spec"><dt>GPU</dt><dd>Optional<small>Detected, never required for the try-out.</small></dd></div>
-  </dl>
-  <div class="limit" role="note"><h3>Guidelines, not benchmarks</h3><p>These numbers are conservative guidelines used by the installer's check. They are not measured performance figures.</p></div>
-</section>
-
-<section class="privacy" id="status" aria-labelledby="status-h">
-  <h2 id="status-h">Preview, stated plainly.</h2>
-  <div class="cards">
-    <div class="card"><h3>Try-out profile</h3><p>The installer sets up a single-node try-out. It is not a production or high-availability setup, and the web address is plain HTTP unless you choose the self-signed HTTPS option.</p></div>
-    <div class="card"><h3>Not every feature is verified on a fresh install</h3><p>Some features need GPU nodes, extra components or your own identity provider. Where a feature is partial, the product and its documentation say so.</p></div>
-    <div class="card"><h3>No signed release yet</h3><p>There are no published checksums, signatures or SBOMs for the images yet.</p></div>
+<section id="install" class="alt" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="eyebrow">Install</p>
+      <h2 id="install-h">Three commands.<br>That is the whole setup.</h2>
+      <p class="lede">The installer checks your server, sets up a small Kubernetes cluster if you have none, installs Zynera and tells you where to click. Safe to run again; it keeps your access key.</p>
+    </div>
+    <div class="term rv" style="margin-top:56px;max-width:860px;margin-inline:auto">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>server shell</span></div>
+      <div class="cmd"><span class="n">1</span><h3>Check the server</h3><button class="copy" type="button" data-copy="curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --check" aria-label="Copy command 1">Copy</button><p>Changes nothing. Tells you in plain English what to fix.</p><pre><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --check</code></pre></div>
+      <div class="cmd"><span class="n">2</span><h3>Install</h3><button class="copy" type="button" data-copy="curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh" aria-label="Copy command 2">Copy</button><p>The first run takes 10 to 20 minutes while images download.</p><pre><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh</code></pre></div>
+      <div class="cmd"><span class="n">3</span><h3>Show your access key</h3><button class="copy" type="button" data-copy="sudo cat /etc/zynera/credentials" aria-label="Copy command 3">Copy</button><p>Then open the printed address and choose Advanced: API key on the sign-in page.</p><pre><code>sudo cat /etc/zynera/credentials</code></pre></div>
+    </div>
+    <div class="note rv" role="note" style="max-width:860px;margin-inline:auto"><div><b>Availability today.</b> The Zynera images and Helm chart are not yet public, so on a machine that is not signed in to GitHub the installer stops at the download step and says so. Details in <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/PUBLISHING.md">Publishing</a>.</div></div>
+    <p class="center rv" style="margin-top:28px"><a href="https://github.com/zyvorai/zynera-public/blob/main/docs/first-steps.md">First steps</a> · <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/troubleshooting.md">Troubleshooting</a> · <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/uninstall.md">Uninstall</a> · <a href="install.sh">Read install.sh</a></p>
   </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <h2 id="faq-h">Questions, answered.</h2>
-  <details><summary>Do I need to know Kubernetes?</summary><p>No. If you have no cluster, the installer sets up a single-node one for you. If you already have one, it uses that.</p></details>
-  <details><summary>Do I need a GPU?</summary><p>No. The try-out runs a small AI model on the CPU. GPU features light up when you run Zynera on nodes that have NVIDIA GPUs with working drivers.</p></details>
-  <details><summary>What does the installer change on my server?</summary><p>It may install k3s (a small Kubernetes) and Helm, creates a namespace called <code>zynera</code>, and writes a log to <code>/var/log/zynera-install.log</code> and a root-only credentials file to <code>/etc/zynera</code>. Read the script first at <a href="install.sh">install.sh</a>.</p></details>
-  <details><summary>How do I remove it?</summary><p><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --uninstall</code> removes Zynera and its data. Add <code>--remove-k3s</code> to also remove a cluster the installer created.</p></details>
-  <details><summary>Can I run it offline?</summary><p>Not with this installer. The private build ships an air-gapped bundle process; see the <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/airgapped.md">air-gapped note</a>.</p></details>
-  <details><summary>What is the licence?</summary><p>Zynera is proprietary software distributed under the Zynera EULA. No open-source licence is granted. This repository contains no source code. Contact <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a> for production use.</p></details>
+<section aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="center rv"><p class="eyebrow">What you get</p><h2 id="get-h">Everything in one install.</h2></div>
+    <div class="cards"><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg><h3>One web console</h3><p>GPU and Kubernetes views, models, cost and security pages, with one engine behind the UI, the API and the CLI.</p></div><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><h3>Zyra, the assistant</h3><p>An AI operations assistant that answers from your cluster. Changes it proposes go through an approval step before anything is applied.</p></div><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><h3>Local AI, no key needed</h3><p>A bundled model server (Ollama) runs a small chat model on the CPU, with a vector store (Qdrant) for chat with your documents.</p></div><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Guardrails</h3><p>Inline screening for personal data and prompt injection on the OpenAI-compatible endpoint.</p></div><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.4"/><path d="M15 10h3M15 14h3M6 17v3M18 17v3"/></svg><h3>GPU features</h3><p>Inventory, scheduling pools and monitoring for NVIDIA GPUs. Needs GPU nodes with working drivers; the installer does not install drivers.</p><span class="tag wait">Needs GPU nodes</span></div><div class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg><h3>Operators and simulators</h3><p>Kubernetes operators for GPU, AI jobs, storage, network, quota and virtualization, plus demo back ends so you can watch the platform react.</p><span class="tag part">Simulators are demos</span></div></div>
+    <p class="legend">Based on the product documentation and the component list. Not a full feature specification.</p>
+  </div>
+</section>
+
+<section id="how" class="alt" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="center rv"><p class="eyebrow">How it works</p><h2 id="how-h">A thin wrapper around Helm.</h2>
+    <p class="lede">The installer does the setup chores, then installs one chart into one namespace. Everything runs inside your cluster.</p></div>
+    <figure class="diagram rv" style="margin-inline:0"><svg class="d" viewBox="0 0 960 380" role="img" aria-labelledby="dt dd"><title id="dt">How the installer deploys Zynera</title><desc id="dd">install.sh checks the server, sets up k3s if there is no cluster, then installs the Zynera Helm chart, which starts the console, API, Zyra assistant, guardrails, model server, vector store and operators inside Kubernetes.</desc><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1l9 4-9 4z" class="ah"/></marker></defs><text class="cap" x="20" y="100">1 · Your server</text><rect class="box" x="20" y="120" width="170" height="90" rx="12"/><text x="105.0" y="162.0" text-anchor="middle" font-size="14" font-weight="600">install.sh</text><text class="sub" x="105.0" y="181.0" text-anchor="middle" font-size="12">check, then install</text><path class="ln flow" d="M190 165H252" marker-end="url(#ar)"/><rect class="big" x="260" y="30" width="680" height="320" rx="22"/><text class="cap" x="284" y="62">2 · Kubernetes (k3s if you have none, or your own cluster)</text><rect class="box" x="290" y="125" width="150" height="80" rx="12"/><text x="365.0" y="162.0" text-anchor="middle" font-size="14" font-weight="600">Helm chart</text><text class="sub" x="365.0" y="181.0" text-anchor="middle" font-size="12">zynera-core</text><path class="ln flow" d="M440 165H486" marker-end="url(#ar)"/><rect class="box" x="500" y="100" width="132" height="80" rx="12"/><text x="566.0" y="137.0" text-anchor="middle" font-size="14" font-weight="600">Web console</text><text class="sub" x="566.0" y="156.0" text-anchor="middle" font-size="12">and the API</text><rect class="box" x="645" y="100" width="132" height="80" rx="12"/><text x="711.0" y="137.0" text-anchor="middle" font-size="14" font-weight="600">Zyra</text><text class="sub" x="711.0" y="156.0" text-anchor="middle" font-size="12">AI assistant</text><rect class="box" x="790" y="100" width="132" height="80" rx="12"/><text x="856.0" y="137.0" text-anchor="middle" font-size="14" font-weight="600">Guardrails</text><text class="sub" x="856.0" y="156.0" text-anchor="middle" font-size="12">PII, injection</text><rect class="box" x="500" y="200" width="132" height="80" rx="12"/><text x="566.0" y="237.0" text-anchor="middle" font-size="14" font-weight="600">Model server</text><text class="sub" x="566.0" y="256.0" text-anchor="middle" font-size="12">Ollama, CPU</text><rect class="box" x="645" y="200" width="132" height="80" rx="12"/><text x="711.0" y="237.0" text-anchor="middle" font-size="14" font-weight="600">Vector store</text><text class="sub" x="711.0" y="256.0" text-anchor="middle" font-size="12">Qdrant</text><rect class="box" x="790" y="200" width="132" height="80" rx="12"/><text x="856.0" y="237.0" text-anchor="middle" font-size="14" font-weight="600">Operators</text><text class="sub" x="856.0" y="256.0" text-anchor="middle" font-size="12">GPU, storage, more</text><text class="sub" x="290" y="320" font-size="12">3 · The installer prints the web address; you sign in with your access key.</text></svg><svg class="m" viewBox="0 0 360 650" role="img" aria-labelledby="mt md"><title id="mt">How the installer deploys Zynera</title><desc id="md">install.sh checks the server, sets up k3s if needed, then installs the Zynera Helm chart, which starts the console, API, assistant, guardrails, model server, vector store and operators.</desc><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1l9 4-9 4z" class="ah"/></marker></defs><text class="cap" x="12" y="18">1 · Your server</text><rect class="box" x="60" y="30" width="240" height="64" rx="12"/><text x="180.0" y="59.0" text-anchor="middle" font-size="14" font-weight="600">install.sh</text><text class="sub" x="180.0" y="78.0" text-anchor="middle" font-size="12">check, then install</text><path class="ln flow" d="M180 94V128" marker-end="url(#ar2)"/><rect class="big" x="4" y="132" width="352" height="500" rx="20"/><text class="cap" x="20" y="160">2 · Kubernetes</text><text class="sub" x="20" y="178" font-size="11">k3s if you have none, or your own cluster</text><rect class="box" x="100" y="196" width="160" height="64" rx="12"/><text x="180.0" y="225.0" text-anchor="middle" font-size="14" font-weight="600">Helm chart</text><text class="sub" x="180.0" y="244.0" text-anchor="middle" font-size="12">zynera-core</text><path class="ln flow" d="M180 260V288" marker-end="url(#ar2)"/><rect class="box" x="22" y="296" width="150" height="84" rx="12"/><text x="97.0" y="335.0" text-anchor="middle" font-size="14" font-weight="600">Web console</text><text class="sub" x="97.0" y="354.0" text-anchor="middle" font-size="12">and the API</text><rect class="box" x="188" y="296" width="150" height="84" rx="12"/><text x="263.0" y="335.0" text-anchor="middle" font-size="14" font-weight="600">Zyra</text><text class="sub" x="263.0" y="354.0" text-anchor="middle" font-size="12">AI assistant</text><rect class="box" x="22" y="396" width="150" height="84" rx="12"/><text x="97.0" y="435.0" text-anchor="middle" font-size="14" font-weight="600">Guardrails</text><text class="sub" x="97.0" y="454.0" text-anchor="middle" font-size="12">PII, injection</text><rect class="box" x="188" y="396" width="150" height="84" rx="12"/><text x="263.0" y="435.0" text-anchor="middle" font-size="14" font-weight="600">Model server</text><text class="sub" x="263.0" y="454.0" text-anchor="middle" font-size="12">Ollama, CPU</text><rect class="box" x="22" y="496" width="150" height="84" rx="12"/><text x="97.0" y="535.0" text-anchor="middle" font-size="14" font-weight="600">Vector store</text><text class="sub" x="97.0" y="554.0" text-anchor="middle" font-size="12">Qdrant</text><rect class="box" x="188" y="496" width="150" height="84" rx="12"/><text x="263.0" y="535.0" text-anchor="middle" font-size="14" font-weight="600">Operators</text><text class="sub" x="263.0" y="554.0" text-anchor="middle" font-size="12">GPU, storage, more</text><text class="sub" x="180" y="618" text-anchor="middle" font-size="11">3 · It prints the web address; you sign in.</text></svg></figure>
+    <p class="legend">Prefer to do it by hand? The equivalent <code>helm upgrade --install</code> is in the <a href="https://github.com/zyvorai/zynera-public#for-people-who-know-kubernetes">README</a>.</p>
+  </div>
+</section>
+
+<section id="requirements" aria-labelledby="req-h">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Requirements</p><h2 id="req-h">Modest by design.</h2></div>
+    <dl class="specs"><div class="spec rv"><dt>Server</dt><dd>Ubuntu or Debian<small>64-bit Intel or AMD. An existing Kubernetes 1.30+ cluster also works.</small></dd></div><div class="spec rv"><dt>Memory</dt><dd>8 GB<small>Minimum. 16 GB recommended.</small></dd></div><div class="spec rv"><dt>CPU</dt><dd>2 cores<small>Minimum. 4 or more recommended.</small></dd></div><div class="spec rv"><dt>Disk</dt><dd>30 GB<small>Free, minimum. 60 GB or more recommended.</small></dd></div><div class="spec rv"><dt>Network</dt><dd>Outbound HTTPS<small>To ghcr.io, get.k3s.io and get.helm.sh.</small></dd></div><div class="spec rv"><dt>GPU</dt><dd>Optional<small>Detected, never required for the try-out.</small></dd></div></dl>
+    <p class="legend" style="text-align:left">Conservative guidelines used by the installer check. They are not benchmarks.</p>
+  </div>
+</section>
+
+<section id="status" class="alt" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Preview</p><h2 id="st-h">Stated plainly.</h2>
+    <p class="lede">What is true today, as of the last check on 2026-12-07.</p></div>
+    <div class="tbl"><div class="row rv"><b>Installer, docs and this site</b><span>Public, and tested against fake tools. You can read the script before you run it.</span><span class="tag live">Public</span></div><div class="row rv"><b>Container images</b><span>Published by the private build. Anonymous pulls returned “denied” when last checked (2026-12-07), so they are not pullable until made public.</span><span class="tag wait">Not public yet</span></div><div class="row rv"><b>Helm chart</b><span>oci://ghcr.io/zyvorai/charts/zynera-core was not found when last checked (2026-12-07). Not published yet.</span><span class="tag wait">Not published</span></div><div class="row rv"><b>End-to-end install on a clean server</b><span>Not yet verified, because of the two rows above.</span><span class="tag wait">Unverified</span></div><div class="row rv"><b>Try-out profile</b><span>Single node, plain HTTP by default, no high availability. Not for production.</span><span class="tag part">Try-out</span></div><div class="row rv"><b>Signed releases</b><span>No published checksums, signatures or SBOM yet.</span><span class="tag wait">Not yet</span></div><div class="row rv"><b>GPU, vector store and identity-provider features</b><span>Depend on your environment. Not all have been verified on a clean try-out install.</span><span class="tag part">Partial</span></div></div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap"><div class="center rv"><p class="eyebrow">FAQ</p><h2 id="faq-h">Questions, answered.</h2></div>
+    <div class="faq rv"><details><summary>Do I need to know Kubernetes?</summary><p>No. If you have no cluster, the installer sets up a single-node one (k3s). If you already have one and <code>kubectl get nodes</code> works, it uses that.</p></details><details><summary>Do I need a GPU?</summary><p>No. The try-out runs a small AI model on the CPU. GPU features need nodes with NVIDIA GPUs and working drivers; the installer detects them but does not install drivers.</p></details><details><summary>Is it ready for production?</summary><p>No. This is a preview and the installer sets up a single-node try-out profile. For production use, talk to <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></details><details><summary>What does the installer change on my server?</summary><p>It may install k3s and Helm, creates the namespace <code>zynera</code>, writes <code>/var/log/zynera-install.log</code>, and writes <code>/etc/zynera/credentials</code> and <code>/etc/zynera/values.yaml</code>, both readable only by root. Read <a href="install.sh">install.sh</a> first.</p></details><details><summary>Is anything sent to an outside AI service?</summary><p>Not by default. The assistant uses a model running on your own server. You can configure outside providers in the product; that is your choice.</p></details><details><summary>Can I run it without internet?</summary><p>Not with this installer. See the <a href="https://github.com/zyvorai/zynera-public/blob/main/docs/airgapped.md">air-gapped note</a>.</p></details><details><summary>How do I remove it?</summary><p><code>curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --uninstall</code> removes Zynera. Add <code>--remove-k3s</code> to also remove a cluster the installer created.</p></details><details><summary>What is the licence?</summary><p>Proprietary, under the Zynera EULA. No open-source licence is granted, and the public repository contains no source code. Production use is under a subscription: <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></details></div></div>
+</section>
+
+<section class="final alt" aria-labelledby="fin-h">
+  <div class="wrap rv"><h2 id="fin-h">Try it on <span class="grad">one server.</span></h2>
+    <p class="lede" style="margin-inline:auto">Check first. It changes nothing.</p>
+    <div class="cta"><a class="btn primary" href="#install">Install in 3 steps</a><a class="btn ghost" href="https://github.com/zyvorai/zynera-public">View on GitHub</a></div></div>
 </section>
 </main>
-<footer class="footer">
-  <p><strong>Zynera</strong> · Installer, documentation and Helm chart reference. No source code.</p>
-  <p class="links"><a href="https://github.com/zyvorai/zynera-public">GitHub</a><a href="https://github.com/zyvorai/zynera-public/blob/main/docs/install.md">Install</a><a href="https://github.com/zyvorai/zynera-public/blob/main/docs/faq.md">FAQ</a><a href="https://github.com/zyvorai/zynera-public/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zynera-public/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
-  <p>© ZYVORAI LABS PRIVATE LIMITED · <a href="https://zyvor.dev">zyvor.dev</a> · Zynera EULA</p>
-</footer>
+<footer class="footer"><div class="wrap">
+  <p><strong>Zynera</strong> · Installer, documentation and Helm chart reference. This site and repository contain no source code.</p>
+  <p class="links"><a href="https://github.com/zyvorai/zynera-public">GitHub</a><a href="https://github.com/zyvorai/zynera-public/blob/main/docs/install.md">Docs</a><a href="https://github.com/zyvorai/zynera-public/blob/main/docs/faq.md">FAQ</a><a href="https://github.com/zyvorai/zynera-public/blob/main/LICENSE">Licence</a><a href="https://github.com/zyvorai/zynera-public/blob/main/SECURITY.md">Security</a><a href="mailto:security@zyvor.dev">security@zyvor.dev</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
+  <p>© ZyvorAI Labs Private Limited · <a href="https://zyvor.dev">zyvor.dev</a> · Zynera EULA, proprietary. No tracking, no cookies.</p>
+</div></footer>
+<script src="app.js"></script>
 </body>
 </html>
