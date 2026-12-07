@@ -1,0 +1,112 @@
+<div align="center">
+
+# Zynera
+
+### The Kubernetes brain for AI infrastructure.
+
+**One console for your GPUs, models and clusters, with an AI operations assistant built in.** Try it on a single server with one command. No Kubernetes knowledge needed.
+
+[![Status](https://img.shields.io/badge/status-preview-orange)](#preview-status)
+[![Install](https://img.shields.io/badge/install-one%20command-0071e3)](#install)
+[![Platform](https://img.shields.io/badge/Ubuntu%20%C2%B7%20Debian-amd64-30d158)](#requirements)
+[![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#for-people-who-know-kubernetes)
+[![License](https://img.shields.io/badge/license-Zynera%20EULA-orange)](#licence)
+
+[![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/install.md)
+[![First steps](https://img.shields.io/badge/First_steps-1d1d1f?style=for-the-badge)](docs/first-steps.md)
+[![Website](https://img.shields.io/badge/Website-63e6be?style=for-the-badge)](https://zyvorai.github.io/zynera-public/)
+
+</div>
+
+> **This repository distributes an installer, documentation and a project site. It contains no source code.**
+> <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If they are not public yet, the installer stops at the download step and says so. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
+## Install
+
+Three steps on a fresh Ubuntu or Debian server (or any machine where `kubectl` already works).
+
+**1. Check the server.** This changes nothing and tells you in plain English what to fix.
+
+```sh
+curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --check
+```
+
+**2. Install.** If there is no Kubernetes cluster yet, the installer sets up a small one (k3s) first. The first run takes 10 to 20 minutes while images download.
+
+```sh
+curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh
+```
+
+**3. Open it and sign in.** The installer prints a web address. Choose **Advanced: API key** on the sign-in page and paste your access key. The key is saved in a file only the server administrator can read.
+
+```sh
+sudo cat /etc/zynera/credentials
+```
+
+Run it again any time; it is safe to repeat and keeps your access key. Remove everything with `--uninstall` ([how](docs/uninstall.md)). You can read the script before you run it: [install.sh](install.sh).
+
+New to this? Start with [First steps](docs/first-steps.md). Something wrong? See [Troubleshooting](docs/troubleshooting.md).
+
+## What you get
+
+Zynera is a control plane for GPU and AI infrastructure on Kubernetes. A try-out install runs about 20 services, among them:
+
+- **A web console and an API.** GPU and Kubernetes views, models, cost and security pages, one engine behind the UI, the API and the CLI.
+- **Zyra, an AI operations assistant.** It answers from your cluster. Changes it proposes go through an approval step before anything is applied.
+- **A local AI platform, no outside key needed.** A bundled model server (Ollama) runs a small chat model on the CPU, with a vector store (Qdrant) for chat-with-your-documents. The installer pulls `qwen2.5:3b` for chat and `nomic-embed-text` for document embeddings.
+- **Guardrails.** Inline screening for personal data and prompt injection on the OpenAI-compatible endpoint (`/v1`).
+- **GPU features.** Inventory, scheduling pools and monitoring for NVIDIA GPUs. These need GPU nodes with working drivers; the installer detects a GPU but does not install drivers.
+- **Operators and simulators.** Kubernetes operators for GPU, AI jobs, storage, network, quota and virtualization, and demo back ends (orders, banking, health records and others) so you can see the platform react without real systems. The simulators are not real systems.
+
+The full feature list lives in the product documentation that ships with the console. This repository does not republish it.
+
+## Requirements
+
+| | Minimum | Recommended |
+|---|---|---|
+| Server | Ubuntu or Debian, 64-bit Intel/AMD (or an existing Kubernetes 1.30+ cluster) | Ubuntu 22.04 or 24.04 |
+| Memory | 8 GB | 16 GB |
+| CPU | 2 cores | 4 cores or more |
+| Free disk | 30 GB | 60 GB or more |
+| Network | Outbound HTTPS to `ghcr.io`, `get.k3s.io`, `get.helm.sh` | |
+| GPU | Not required | NVIDIA GPU with a working driver, for GPU features |
+
+These are conservative guidelines used by the installer check. They are not benchmarks.
+
+## Preview status
+
+What is true today, stated plainly.
+
+| Part | State |
+|---|---|
+| Installer (`install.sh`), docs, site | Public, tested against fake tools (see [scripts/tests](scripts/tests/install.test.sh)). |
+| Container images `ghcr.io/zyvorai/zynera-*` | Published by the private build; **not anonymously pullable until made public** (checked 2026-12-07: anonymous pulls returned "denied"). |
+| Helm chart `oci://ghcr.io/zyvorai/charts/zynera-core` | **Not published yet** (checked 2026-12-07: not found). |
+| End-to-end install from the public registry on a clean server | **Not yet verified**, because of the two rows above. |
+| Try-out profile | Single node, plain HTTP by default, no high availability. Not for production. |
+| Supply chain | No signed release yet: no published checksums, signatures or SBOM. |
+| Features that need GPUs, a vector store, or your own identity provider | Depend on your environment; not all have been verified on a clean try-out install. |
+
+## For people who know Kubernetes
+
+The installer is a thin wrapper around Helm. The equivalent by hand:
+
+```sh
+helm upgrade --install zynera oci://ghcr.io/zyvorai/charts/zynera-core \
+  --version 1.0.1 --namespace zynera --create-namespace \
+  --set namespace.create=false --set namespace.name=zynera \
+  --set auth.createSecret=true --set auth.apiKey=<generate> --set auth.internalServiceToken=<generate> \
+  --set webUi.enabled=true --set webUi.service.type=NodePort --set tls.enabled=false
+```
+
+Notes: the chart places resources in `namespace.name`, not the Helm release namespace, so set both. The installer also turns the GPU daemonsets off when no GPU is found and limits the model pull list. Run `install.sh --help` for flags (`--chart`, `--version`, `--values`, `--set`, `--https`, `--namespace`). Air-gapped: [docs/airgapped.md](docs/airgapped.md).
+
+## Documentation
+
+[Install](docs/install.md) · [First steps](docs/first-steps.md) · [Uninstall](docs/uninstall.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Air-gapped](docs/airgapped.md) · [Components](docs/components.md) · [Publishing (for the owner)](docs/PUBLISHING.md)
+
+## Licence
+
+Zynera is proprietary software distributed under the Zynera EULA. No open-source licence is granted. See [LICENSE](LICENSE). Production use is under a subscription; contact [sales@zyvor.dev](mailto:sales@zyvor.dev). Security reports: [SECURITY.md](SECURITY.md).
+
+© ZyvorAI Labs Private Limited · [zyvor.dev](https://zyvor.dev)

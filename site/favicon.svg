@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Zynera">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1d24"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+    <linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#32ade6"/><stop offset="1" stop-color="#0071e3"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#g)"/>
+  <path d="M272 304h480v96L416 624h336v96H272v-96l336-224H272z" fill="url(#z)"/>
+</svg>
