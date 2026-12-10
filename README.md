@@ -105,7 +105,7 @@ Notes: the chart places resources in `namespace.name`, not the Helm release name
 
 ## Documentation
 
-[Install](docs/install.md) · [First steps](docs/first-steps.md) · [Uninstall](docs/uninstall.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Air-gapped](docs/airgapped.md) · [Components](docs/components.md) · [Publishing (for the owner)](docs/PUBLISHING.md)
+[Install](docs/install.md) · [First steps](docs/first-steps.md) · [Uninstall](docs/uninstall.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Air-gapped](docs/airgapped.md) · [Components](docs/components.md) · [Console tour](docs/console-tour.md) · [Publishing (for the owner)](docs/PUBLISHING.md)
 
 ## Licence
 
