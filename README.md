@@ -14,6 +14,10 @@
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#for-people-who-know-kubernetes)
 [![License](https://img.shields.io/badge/license-Zynera%20EULA-orange)](#licence)
 
+<a href="https://www.nvidia.com/en-us/startups/"><img src="site/assets/nvidia-inception.png" alt="NVIDIA Inception Program badge" width="150"></a>
+
+<sub>ZyvorAI Labs is a member of NVIDIA Inception. This is not an endorsement or a certification of Zynera by NVIDIA.</sub>
+
 [![Install in 3 steps](https://img.shields.io/badge/Install_in_3_steps-0071e3?style=for-the-badge)](#install)
 [![Read the docs](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/install.md)
 [![Website](https://img.shields.io/badge/Website-5e5ce6?style=for-the-badge)](https://zyvorai.github.io/zynera-public/)
@@ -114,7 +118,11 @@ Notes: the chart places resources in `namespace.name`, not the Helm release name
 
 ## Documentation
 
-[Install](docs/install.md) · [First steps](docs/first-steps.md) · [Uninstall](docs/uninstall.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Air-gapped](docs/airgapped.md) · [Components](docs/components.md) · [Console tour](docs/console-tour.md) · [Publishing (for the owner)](docs/PUBLISHING.md)
+[Install](docs/install.md) · [First steps](docs/first-steps.md) · [Uninstall](docs/uninstall.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) · [Air-gapped](docs/airgapped.md) · [Components](docs/components.md) · [Console tour](docs/console-tour.md) · [About](docs/about.md) · [Publishing (for the owner)](docs/PUBLISHING.md)
+
+## Built by ZyvorAI Labs
+
+Zynera is built by [ZyvorAI Labs](https://zyvor.dev), a member of the [NVIDIA Inception](https://www.nvidia.com/en-us/startups/) program for startups. Zynera's GPU inventory, scheduling pools and monitoring target NVIDIA GPUs. Membership in the program is not an endorsement or a certification of Zynera by NVIDIA. NVIDIA and the NVIDIA Inception badge are trademarks of NVIDIA Corporation. More: [About](docs/about.md).
 
 ## Licence
 

@@ -36,3 +36,8 @@ some fallback models) may report that a model is missing.
 contains no source code. See [LICENSE](../LICENSE).
 
 **Where do I report a security problem?** security@zyvor.dev. See [SECURITY.md](../SECURITY.md).
+
+**Who builds Zynera?** ZyvorAI Labs Private Limited, a member of NVIDIA Inception. See [About](about.md).
+
+**Does NVIDIA endorse or certify Zynera?** No. Inception membership is a startup program, not a certification. GPU features
+target NVIDIA GPUs and need working drivers on your nodes.
