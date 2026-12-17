@@ -23,6 +23,15 @@
 > **This repository distributes an installer, documentation and a project site. It contains no source code.**
 > <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If they are not public yet, the installer stops at the download step and says so. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
+## Screenshots
+
+<table>
+<tr><td colspan="2"><img src="site/screens/command-center.jpg" alt="Zynera Command Center: fleet state, nodes, GPUs, jobs and uptime, with a box to ask Zynera Ops"><br><b>Command Center.</b> Fleet state on one page, with a box to ask Zynera Ops a question or run a command.</td></tr>
+<tr><td width="50%"><img src="site/screens/mission-control.jpg" alt="Zynera Mission Control: model catalog, deployments, training jobs and spend today"><br><b>Mission Control.</b> The AI plane from model catalog to serving.</td><td width="50%"><img src="site/screens/gpu-operations.jpg" alt="Zynera AI GPU Operations: devices, available GPUs, queue and hosts"><br><b>AI GPU Operations.</b> Accelerators per host, and what is waiting in the queue.</td></tr>
+</table>
+
+*Sample data. These screenshots were captured from the console's own test fixtures, not from a customer or a live cluster, so the numbers are illustrative. More pages, including the commercial layer, are on the [project site](https://zyvorai.github.io/zynera-public/#console).*
+
 ## Install
 
 Three steps on a fresh Ubuntu or Debian server (or any machine where `kubectl` already works).
@@ -82,8 +91,8 @@ What is true today, stated plainly.
 | Part | State |
 |---|---|
 | Installer (`install.sh`), docs, site | Public, tested against fake tools (see [scripts/tests](scripts/tests/install.test.sh)). |
-| Container images `ghcr.io/zyvorai/zynera-*` | Published by the private build; **not anonymously pullable until made public** (checked 2026-12-07: anonymous pulls returned "denied"). |
-| Helm chart `oci://ghcr.io/zyvorai/charts/zynera-core` | **Not published yet** (checked 2026-12-07: not found). |
+| Container images `ghcr.io/zyvorai/zynera-*` | Published by the private build; **not anonymously pullable until made public** (checked 2026-12-17: anonymous pulls returned 403, denied). |
+| Helm chart `oci://ghcr.io/zyvorai/charts/zynera-core` | **Not anonymously pullable** (checked 2026-12-17: an anonymous request returned 403, denied). |
 | End-to-end install from the public registry on a clean server | **Not yet verified**, because of the two rows above. |
 | Try-out profile | Single node, plain HTTP by default, no high availability. Not for production. |
 | Supply chain | No signed release yet: no published checksums, signatures or SBOM. |
