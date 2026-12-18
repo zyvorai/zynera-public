@@ -1,7 +1,9 @@
 # Publishing: making the images and the chart public
 
 For the repository owner. The installer in this repository pulls the Zynera chart and images from `ghcr.io/zyvorai`.
-Until the steps below are done, the installer fails at the download step (it says so in plain English).
+Until the steps below are done, the installer sets up Kubernetes and Helm, then fails when the images cannot be downloaded (it says so in plain English).
+
+**Re-checked 2026-12-19:** anonymous access to `ghcr.io/zyvorai/zynera-ui` and `ghcr.io/zyvorai/charts/zynera-core` is still refused.
 
 ## State on 2026-12-07 (anonymous checks)
 
