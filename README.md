@@ -25,7 +25,7 @@
 </div>
 
 > **This repository distributes an installer, documentation and a project site. It contains no source code.**
-> <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If they are not public yet, the installer stops at the download step and says so. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+> <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If they are not public yet, the installer sets up Kubernetes and Helm, then stops because the images cannot be downloaded, and says so. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Screenshots
 
@@ -95,8 +95,8 @@ What is true today, stated plainly.
 | Part | State |
 |---|---|
 | Installer (`install.sh`), docs, site | Public, tested against fake tools (see [scripts/tests](scripts/tests/install.test.sh)). |
-| Container images `ghcr.io/zyvorai/zynera-*` | Published by the private build; **not anonymously pullable until made public** (checked 2026-12-17: anonymous pulls returned 403, denied). |
-| Helm chart `oci://ghcr.io/zyvorai/charts/zynera-core` | **Not anonymously pullable** (checked 2026-12-17: an anonymous request returned 403, denied). |
+| Container images `ghcr.io/zyvorai/zynera-*` | Published by the private build; **not anonymously pullable until made public** (checked 2026-12-19: anonymous pulls returned 403, denied). |
+| Helm chart `oci://ghcr.io/zyvorai/charts/zynera-core` | **Not anonymously pullable** (checked 2026-12-19: an anonymous request returned 403, denied). |
 | End-to-end install from the public registry on a clean server | **Not yet verified**, because of the two rows above. |
 | Try-out profile | Single node, plain HTTP by default, no high availability. Not for production. |
 | Supply chain | No signed release yet: no published checksums, signatures or SBOM. |
