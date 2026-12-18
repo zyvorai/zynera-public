@@ -327,7 +327,8 @@ install_k3s() {
 	export KUBECONFIG
 	i=0
 	while [ "$i" -lt 60 ]; do
-		if kubectl get nodes >/dev/null 2>&1; then break; fi
+		# "get nodes" succeeds with "No resources found" before k3s registers its node, so wait for a node name.
+		if [ -n "$(kubectl get nodes -o name 2>/dev/null)" ]; then break; fi
 		i=$((i + 1))
 		sleep "${ZYNERA_POLL_SLEEP:-3}"
 	done
