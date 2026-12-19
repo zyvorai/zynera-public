@@ -4,8 +4,9 @@ Zynera is a set of services installed together by one Helm chart. This is the li
 build publishes, taken from its release inventory. The image reference is `ghcr.io/zyvorai/zynera-<name>:<version>`.
 
 A try-out install does not run all of them. The default try-out runs about 20 services (the console, the API, Zyra, the
-guardrails, the model router, the operators, the simulators and a few supporting services), plus the third-party model
-server (Ollama) and vector store (Qdrant). Some images are for optional features or GPU nodes.
+guardrails, the model router, the operators and a few supporting services), plus the third-party model server (Ollama)
+and vector store (Qdrant). The demo simulators and the WhatsApp gateway are off in a try-out; the chart can turn them on
+(`--set coreBankingSim.enabled=true`, `orderSim`, `whatsappGateway`). Some images are for optional features or GPU nodes.
 
 | Image | What it is |
 |---|---|
