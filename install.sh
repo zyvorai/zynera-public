@@ -407,6 +407,13 @@ ollama:
   pullModels:
     - qwen2.5:3b
     - nomic-embed-text
+# Demo and channel services are examples, not the platform: leave them off (turn on with --set).
+coreBankingSim:
+  enabled: false
+orderSim:
+  enabled: false
+whatsappGateway:
+  enabled: false
 VALUES
 		if [ "$HAS_GPU" -ne 1 ]; then
 			cat >>"$vf" <<NOGPU
