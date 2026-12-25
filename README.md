@@ -95,6 +95,8 @@ What is true today, stated plainly.
 
 The installer is a thin wrapper around Helm. The equivalent by hand:
 
+The chart is not anonymously pullable yet (see [Preview status](#preview-status)), and this repository has no source to build from, so this command works only if your account has been given access.
+
 ```sh
 helm upgrade --install zynera oci://ghcr.io/zyvorai/charts/zynera-core \
   --version 1.0.1 --namespace zynera --create-namespace \
