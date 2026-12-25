@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/zynera-banner-dark.png">
-  <img src="docs/social/zynera-banner-light.png" width="840" alt="Zynera: the Kubernetes brain for AI infrastructure. Preview: installer and docs.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="Zynera: the Kubernetes brain for AI infrastructure. Preview: installer and docs.">
 
 [![Status](https://img.shields.io/badge/status-preview-orange)](#preview-status)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
