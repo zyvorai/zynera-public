@@ -24,6 +24,8 @@
 
 Three steps on a fresh Ubuntu or Debian server (or any machine where `kubectl` already works).
 
+**Today step 2 stops at the image download** unless your account has access to the images: they were still not public when checked on 2026-12-25. Step 1 works for anyone.
+
 **1. Check the server.** This changes nothing and tells you in plain English what to fix.
 
 ```sh
