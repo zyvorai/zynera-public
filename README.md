@@ -12,7 +12,7 @@
 [![Install](https://img.shields.io/badge/install-one%20command-0071e3)](#install)
 [![Platform](https://img.shields.io/badge/Ubuntu%20%C2%B7%20Debian-amd64-30d158)](#requirements)
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#for-people-who-know-kubernetes)
-[![License](https://img.shields.io/badge/license-Zynera%20EULA-orange)](#licence)
+[![License: Zyvor Production v2.0](https://img.shields.io/badge/License-Zyvor%20Production%20v2.0-0071e3)](LICENSE)
 
 <a href="https://www.nvidia.com/en-us/startups/"><img src="site/assets/nvidia-inception.png" alt="NVIDIA Inception Program badge" width="150"></a>
 
@@ -126,6 +126,6 @@ Zynera is built by [ZyvorAI Labs](https://zyvor.dev), a member of the [NVIDIA In
 
 ## Licence
 
-Zynera is proprietary software distributed under the Zynera EULA. No open-source licence is granted. See [LICENSE](LICENSE). Production use is under a subscription; contact [sales@zyvor.dev](mailto:sales@zyvor.dev). Security reports: [SECURITY.md](SECURITY.md).
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
 
-© ZyvorAI Labs Private Limited · [zyvor.dev](https://zyvor.dev)
+**Free, with no order** ([Zynera Public Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
