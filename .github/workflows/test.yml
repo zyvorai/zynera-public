@@ -11,7 +11,7 @@ jobs:
   installer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck
         run: shellcheck -s sh install.sh && shellcheck -s bash scripts/tests/install.test.sh
       - name: Fake-PATH installer tests
