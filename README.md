@@ -50,14 +50,50 @@ New to this? Start with [First steps](docs/first-steps.md). Something wrong? See
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Console and API** | GPU and Kubernetes views, models, cost and security pages, one engine behind the UI, the API and the CLI. |
-| **Zyra, an AI operations assistant** | It answers from your cluster. Changes it proposes go through an approval step before anything is applied. |
-| **A local AI platform** | A bundled model server (Ollama) runs a small chat model on the CPU, with a vector store (Qdrant) for chat-with-your-documents. No outside key needed. The installer pulls `qwen2.5:3b` for chat and `nomic-embed-text` for document embeddings. |
-| **Guardrails** | Inline screening for personal data and prompt injection on the OpenAI-compatible endpoint (`/v1`). |
-| **GPU features** | Inventory, scheduling pools and monitoring for NVIDIA GPUs. These need GPU nodes with working drivers; the installer detects a GPU but does not install drivers. |
-| **Operators and simulators** | Kubernetes operators for GPU, AI jobs, storage, network, quota and virtualization, and demo back ends so you can see the platform react without real systems. The simulators are not real systems. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Console and API**<br>
+GPU and Kubernetes views, models, cost and security pages, one engine behind the UI, the API and the CLI.
+
+</td>
+<td width="50%" valign="top">
+
+**Zyra, an AI operations assistant**<br>
+It answers from your cluster. Changes it proposes go through an approval step before anything is applied.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**A local AI platform**<br>
+A bundled model server (Ollama) runs a small chat model on the CPU, with a vector store (Qdrant) for chat-with-your-documents. No outside key needed. The installer pulls `qwen2.5:3b` for chat and `nomic-embed-text` for document embeddings.
+
+</td>
+<td width="50%" valign="top">
+
+**Guardrails**<br>
+Inline screening for personal data and prompt injection on the OpenAI-compatible endpoint (`/v1`).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**GPU features**<br>
+Inventory, scheduling pools and monitoring for NVIDIA GPUs. These need GPU nodes with working drivers; the installer detects a GPU but does not install drivers.
+
+</td>
+<td width="50%" valign="top">
+
+**Operators and simulators**<br>
+Kubernetes operators for GPU, AI jobs, storage, network, quota and virtualization, and demo back ends so you can see the platform react without real systems. The simulators are not real systems.
+
+</td>
+</tr>
+</table>
 
 The full feature list lives in the product documentation that ships with the console. This repository does not republish it.
 
@@ -92,6 +128,9 @@ What is true today, stated plainly.
 
 ## For people who know Kubernetes
 
+<details>
+<summary>Install with Helm by hand</summary>
+
 The installer is a thin wrapper around Helm. The equivalent by hand:
 
 The chart is not anonymously pullable yet (see [Preview status](#preview-status)), and this repository has no source to build from, so this command works only if your account has been given access.
@@ -105,6 +144,8 @@ helm upgrade --install zynera oci://ghcr.io/zyvorai/charts/zynera-core \
 ```
 
 Notes: the chart places resources in `namespace.name`, not the Helm release namespace, so set both. The installer also turns the GPU daemonsets off when no GPU is found and limits the model pull list. Run `install.sh --help` for flags (`--chart`, `--version`, `--values`, `--set`, `--https`, `--namespace`). Air-gapped: [docs/airgapped.md](docs/airgapped.md).
+
+</details>
 
 ## Documentation
 
