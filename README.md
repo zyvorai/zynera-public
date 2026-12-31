@@ -12,7 +12,7 @@
 **One console for your GPUs, models and clusters, with an AI operations assistant built in.** Try it on a single server with one command. No Kubernetes knowledge needed.
 
 > **This repository distributes an installer, documentation and a project site. It contains no source code.**
-> <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If they are not public yet, the installer sets up Kubernetes and Helm, then stops because the images cannot be downloaded, and says so. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+> <a id="preview-status"></a>**Status: preview.** The installer and the docs are public. The Zynera container images (`ghcr.io/zyvorai/zynera-*`) and the Helm chart (`oci://ghcr.io/zyvorai/charts/zynera-core`) must be published as public packages before the installer can finish on a machine that is not signed in to GitHub. If the chart cannot be downloaded, the installer says so in its first check and changes nothing. If only the images are private, it still gets as far as the image download and stops there. Details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 <img src="site/screens/command-center.jpg" alt="Zynera Command Center: fleet state, nodes, GPUs, jobs and uptime, with a box to ask Zynera Ops" width="100%">
 
@@ -24,7 +24,7 @@
 
 Three steps on a fresh Ubuntu or Debian server (or any machine where `kubectl` already works).
 
-**Today step 2 stops at the image download** unless your account has access to the images: they were still not public when checked on 2026-12-25. Step 1 works for anyone.
+**Today the check in step 1 stops at the chart, and nothing is installed,** unless this machine is signed in to a registry account with access: the chart and images were still not public when checked on 2026-12-25.
 
 **1. Check the server.** This changes nothing and tells you in plain English what to fix.
 

@@ -25,6 +25,7 @@ fake systemctl 'exit 0'
 fake sleep 'exit 0'
 fake curl '
 case "$*" in
+*ghcr.io/token*) printf %s "${FAKE_CHART_CODE:-200}"; exit 0;;
 *-w*) [ -n "${FAKE_NO_NET:-}" ] && { printf 000; exit 6; }; printf 401; exit 0;;
 *get.k3s.io*) echo "echo k3s-installed >>\"$FAKE_LOG\"; touch \"$FAKE_UP\""; exit 0;;
 *) exit 22;;
@@ -49,6 +50,7 @@ fake helm '
 echo "helm $*" >>"$FAKE_LOG"
 case "$1" in
 status) [ -n "${FAKE_RELEASE:-}" ];;
+show) [ -z "${FAKE_NO_CHART:-}" ];;
 upgrade) [ -n "${FAKE_HELM_FAIL:-}" ] && exit 1; for a in "$@"; do last="$a"; done; exit 0;;
 esac'
 fake k3s-uninstall.sh 'echo k3s-uninstalled >>"$FAKE_LOG"'
@@ -70,7 +72,7 @@ run() { # extra env assignments are exported by the caller; args go to install.s
 }
 logged() { grep -qF -- "$1" "$FAKE_LOG"; }
 said() { grep -qF -- "$1" "$TMP/out"; }
-reset() { rm -rf "$TMP/state" "$FAKE_UP"; unset FAKE_KVER FAKE_CLUSTER FAKE_NO_NET FAKE_UID FAKE_CPUS FAKE_DISK_KB FAKE_API_B64 FAKE_TOK_B64 FAKE_HELM_FAIL FAKE_RELEASE FAKE_ARCH FAKE_ROLLOUT_FAIL || true; export FAKE_BUSY_PORTS=""; }
+reset() { rm -rf "$TMP/state" "$FAKE_UP"; unset FAKE_KVER FAKE_CLUSTER FAKE_NO_NET FAKE_UID FAKE_CPUS FAKE_DISK_KB FAKE_API_B64 FAKE_TOK_B64 FAKE_HELM_FAIL FAKE_NO_CHART FAKE_CHART_CODE FAKE_RELEASE FAKE_ARCH FAKE_ROLLOUT_FAIL || true; export FAKE_BUSY_PORTS=""; }
 
 # 1. flags
 reset
@@ -147,6 +149,15 @@ rc=0; FAKE_HELM_FAIL=1 run || rc=$?
 if [ "$rc" -eq 1 ] && said "cannot download their container image" && said "safe to repeat"; then ok "helm failure: plain-English image-pull hint and exit 1"; else bad "helm failure ($rc)"; fi
 rc=0; FAKE_ROLLOUT_FAIL=1 run || rc=$?
 if [ "$rc" -eq 1 ] && said "did not become ready"; then ok "health wait failure exits 1"; else bad "rollout failure ($rc)"; fi
+
+# 8b. an unpullable chart stops before anything is changed
+reset; export FAKE_CLUSTER=1
+rc=0; FAKE_NO_CHART=1 run || rc=$?
+if [ "$rc" -eq 1 ] && said "Cannot download the chart" && ! logged "helm upgrade" && [ ! -d "$TMP/state" ]; then ok "unpullable chart (helm present) stops the preflight"; else bad "chart check with helm ($rc)"; cat "$TMP/out"; fi
+mv "$TMP/bin/helm" "$TMP/helm.off"; reset
+rc=0; FAKE_CHART_CODE=401 run || rc=$?
+if [ "$rc" -eq 1 ] && said "not publicly downloadable" && ! logged "k3s-installed"; then ok "private chart (no helm yet) stops before k3s is installed"; else bad "chart check without helm ($rc)"; cat "$TMP/out"; fi
+mv "$TMP/helm.off" "$TMP/bin/helm"
 
 # 9. uninstall
 reset; export FAKE_CLUSTER=1 FAKE_RELEASE=1
