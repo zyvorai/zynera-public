@@ -28,7 +28,7 @@ curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh
 ```
 
 The chart and images are not anonymously pullable yet, and there is no source here to build them from, so on a machine without
-access to them the installer stops at step 4. See [Preview status](../README.md#preview-status).
+access to them the installer stops at the check in step 1, before changing anything. See [Preview status](../README.md#preview-status).
 
 What it does, in order:
 

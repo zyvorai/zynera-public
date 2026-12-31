@@ -263,6 +263,30 @@ check_internet() {
 	fi
 }
 
+# Ask for the chart before anything is installed. With Helm present its registry login is used; otherwise the request
+# is anonymous, which is also how a freshly installed Helm would download it. Only ghcr.io is probed without Helm.
+check_chart() {
+	fix="The chart must be public, or this machine signed in (helm registry login ghcr.io). See docs/troubleshooting.md, or pass --chart with a local copy."
+	case "$ZYNERA_CHART" in oci://*) ;; *) return 0 ;; esac
+	if have helm; then
+		if quiet helm show chart "$ZYNERA_CHART" --version "$ZYNERA_CHART_VERSION"; then
+			ok "The Zynera chart can be downloaded"
+		else
+			fail "Cannot download the chart $ZYNERA_CHART version $ZYNERA_CHART_VERSION." "$fix"
+		fi
+		return 0
+	fi
+	case "$ZYNERA_CHART" in oci://ghcr.io/*) ;; *) return 0 ;; esac
+	have curl || return 0
+	repo=${ZYNERA_CHART#oci://ghcr.io/}
+	code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "https://ghcr.io/token?scope=repository:$repo:pull&service=ghcr.io" 2>/dev/null || true)
+	case "$code" in
+	200) ok "The Zynera chart is publicly available" ;;
+	401 | 403 | 404) fail "The chart $ZYNERA_CHART is not publicly downloadable." "$fix" ;;
+	*) note "Could not check whether the chart can be downloaded." ;;
+	esac
+}
+
 HAS_GPU=0
 detect_gpu() {
 	if have nvidia-smi && nvidia-smi -L >/dev/null 2>&1; then
@@ -303,6 +327,7 @@ preflight() {
 	check_tools
 	check_ports
 	check_internet
+	check_chart
 	detect_gpu
 	if [ "$FAILS" -gt 0 ]; then
 		printf '\n%s%d problem(s) must be fixed first.%s Nothing has been changed.\n' "$R" "$FAILS" "$N"
