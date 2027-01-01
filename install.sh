@@ -5,7 +5,7 @@
 #   curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --check
 #   curl -fsSL https://zyvorai.github.io/zynera-public/install.sh | sudo sh -s -- --uninstall --yes
 #
-# Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved. Distributed under the Zynera EULA (see LICENSE).
+# Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved. Distributed under the Zynera EULA (see LICENSE).
 # POSIX sh. Log: /var/log/zynera-install.log. Secrets are never printed; the generated access key is written to a
 # root-only file whose path is printed.
 set -eu
